@@ -26,17 +26,17 @@ const OPPOSITE = {
 const PALETTES = [
   {
     name: "P1",
-    glow: "rgba(94, 234, 212, 0.22)",
-    stops: ["#b8f25a", "#5eead4", "#2dd4bf"],
-    flash: "rgba(184, 242, 90, 0.12)",
-    burst: "#b8f25a",
+    glow: "rgba(13, 148, 136, 0.18)",
+    stops: ["#84cc16", "#14b8a6", "#0d9488"],
+    flash: "rgba(132, 204, 22, 0.14)",
+    burst: "#65a30d",
   },
   {
     name: "P2",
-    glow: "rgba(255, 107, 138, 0.22)",
-    stops: ["#ffb086", "#ff6b8a", "#e11d48"],
-    flash: "rgba(255, 107, 138, 0.12)",
-    burst: "#ff6b8a",
+    glow: "rgba(225, 29, 72, 0.16)",
+    stops: ["#fb923c", "#f43f5e", "#e11d48"],
+    flash: "rgba(244, 63, 94, 0.12)",
+    burst: "#e11d48",
   },
 ];
 
@@ -576,18 +576,18 @@ function drawBoard() {
   ctx.clearRect(0, 0, w, h);
 
   const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, "#101a16");
-  g.addColorStop(1, "#0a110e");
+  g.addColorStop(0, "#f4f8f5");
+  g.addColorStop(1, "#e4eee7");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
 
   const vg = ctx.createRadialGradient(w * 0.5, h * 0.45, cell * 2, w * 0.5, h * 0.5, w * 0.72);
-  vg.addColorStop(0, "rgba(0,0,0,0)");
-  vg.addColorStop(1, "rgba(0,0,0,0.35)");
+  vg.addColorStop(0, "rgba(26,36,32,0)");
+  vg.addColorStop(1, "rgba(26,36,32,0.06)");
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = "rgba(238,246,240,0.045)";
+  ctx.strokeStyle = "rgba(26,36,32,0.08)";
   ctx.lineWidth = Math.max(1, state.dpr * 0.7);
   ctx.beginPath();
   for (let i = 1; i < COLS; i++) {
@@ -685,11 +685,11 @@ function drawSnake(player) {
       const ey = head.y + fy + oy * side;
       ctx.beginPath();
       ctx.arc(ex, ey, cell * 0.09, 0, Math.PI * 2);
-      ctx.fillStyle = "#0c1210";
+      ctx.fillStyle = "#1a2420";
       ctx.fill();
       ctx.beginPath();
       ctx.arc(ex + fx * 0.35, ey + fy * 0.35, cell * 0.035, 0, Math.PI * 2);
-      ctx.fillStyle = "#eef6f0";
+      ctx.fillStyle = "#ffffff";
       ctx.fill();
     }
   }
@@ -710,10 +710,10 @@ function drawParticles() {
 
 function drawFlash() {
   if (state.flash <= 0) return;
-  const p2 = state.flashColor.includes("255, 107");
+  const p2 = state.flashColor.includes("244") || state.flashColor.includes("255, 107");
   ctx.fillStyle = p2
-    ? `rgba(255, 107, 138, ${state.flash * 0.12})`
-    : `rgba(184, 242, 90, ${state.flash * 0.12})`;
+    ? `rgba(244, 63, 94, ${state.flash * 0.1})`
+    : `rgba(132, 204, 22, ${state.flash * 0.12})`;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 

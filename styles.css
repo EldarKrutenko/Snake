@@ -1,16 +1,16 @@
 :root {
-  --bg-0: #0c1210;
-  --bg-1: #14201a;
-  --ink: #eef6f0;
-  --muted: #8fa399;
-  --mint: #5eead4;
-  --lime: #b8f25a;
-  --citrus: #ff7a3d;
-  --citrus-deep: #e85a1c;
-  --coral: #ff6b8a;
-  --panel: rgba(18, 32, 26, 0.72);
-  --stroke: rgba(238, 246, 240, 0.1);
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --bg-0: #e8f0ea;
+  --bg-1: #f3f7f4;
+  --ink: #1a2420;
+  --muted: #5a6b62;
+  --mint: #0d9488;
+  --lime: #65a30d;
+  --citrus: #ea580c;
+  --citrus-deep: #c2410c;
+  --coral: #e11d48;
+  --panel: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(26, 36, 32, 0.12);
+  --shadow: 0 24px 60px rgba(26, 36, 32, 0.12);
   --radius: 28px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -52,9 +52,9 @@ button {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(1200px 700px at 12% -10%, rgba(184, 242, 90, 0.14), transparent 55%),
-    radial-gradient(900px 600px at 90% 10%, rgba(255, 122, 61, 0.16), transparent 50%),
-    linear-gradient(165deg, var(--bg-0), var(--bg-1) 55%, #0a100e);
+    radial-gradient(1200px 700px at 12% -10%, rgba(132, 204, 22, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(251, 146, 60, 0.16), transparent 50%),
+    linear-gradient(165deg, var(--bg-0), var(--bg-1) 55%, #dfeae3);
 }
 
 .orb {
@@ -70,7 +70,7 @@ button {
   height: min(42vw, 360px);
   left: -6%;
   top: 18%;
-  background: rgba(94, 234, 212, 0.22);
+  background: rgba(45, 212, 191, 0.28);
 }
 
 .orb-b {
@@ -78,7 +78,7 @@ button {
   height: min(48vw, 420px);
   right: -8%;
   bottom: 8%;
-  background: rgba(255, 122, 61, 0.18);
+  background: rgba(251, 146, 60, 0.22);
   animation-duration: 18s;
   animation-delay: -4s;
 }
@@ -86,7 +86,7 @@ button {
 .grain {
   position: absolute;
   inset: 0;
-  opacity: 0.07;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: soft-light;
 }
@@ -238,7 +238,7 @@ button {
   padding: 0.55rem;
   border-radius: 20px;
   border: 1px solid var(--stroke);
-  background: rgba(18, 32, 26, 0.55);
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .duo-label {
@@ -285,8 +285,8 @@ button {
   overflow: hidden;
   border: 1px solid var(--stroke);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 30%),
-    rgba(8, 14, 12, 0.88);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), transparent 35%),
+    rgba(247, 250, 248, 0.95);
   box-shadow: var(--shadow);
 }
 
@@ -303,7 +303,7 @@ button {
   display: grid;
   place-items: center;
   padding: 1.25rem;
-  background: rgba(8, 14, 12, 0.55);
+  background: rgba(232, 240, 234, 0.72);
   backdrop-filter: blur(8px);
   opacity: 0;
   pointer-events: none;
@@ -320,8 +320,8 @@ button {
   padding: 1.5rem 1.35rem 1.35rem;
   border-radius: 24px;
   border: 1px solid var(--stroke);
-  background: linear-gradient(160deg, rgba(28, 44, 36, 0.95), rgba(14, 24, 20, 0.96));
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(241, 247, 243, 0.98));
+  box-shadow: 0 20px 50px rgba(26, 36, 32, 0.12);
   transform: translateY(12px) scale(0.98);
   transition: transform 0.4s var(--ease);
 }
@@ -385,11 +385,11 @@ button {
 
 .btn-ghost {
   border: 1px solid var(--stroke);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .btn-ghost[aria-pressed="true"] {
-  border-color: rgba(94, 234, 212, 0.45);
+  border-color: rgba(13, 148, 136, 0.45);
   color: var(--mint);
 }
 
@@ -440,7 +440,7 @@ button {
   height: 64px;
   border-radius: 18px;
   border: 1px solid var(--stroke);
-  background: rgba(18, 32, 26, 0.75);
+  background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
   font-size: 1.25rem;
   color: var(--ink);
@@ -449,7 +449,7 @@ button {
 
 .pad:active,
 .pad.is-pressed {
-  background: rgba(184, 242, 90, 0.18);
+  background: rgba(132, 204, 22, 0.22);
   transform: scale(0.96);
 }
 
@@ -467,7 +467,7 @@ kbd {
   padding: 0.12rem 0.4rem;
   border-radius: 6px;
   border: 1px solid var(--stroke);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.55);
   font-family: var(--font-body);
   font-size: 0.78rem;
 }
