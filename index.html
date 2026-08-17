@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1210" />
+    <meta name="description" content="Slither — современная web-змейка с мультиплеером" />
+    <title>Slither</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grain"></div>
+    </div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1>Slither</h1>
+        </div>
+        <div class="stats" aria-live="polite" id="statsSolo">
+          <div class="stat">
+            <span class="stat-label">Счёт</span>
+            <span class="stat-value" id="score">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Рекорд</span>
+            <span class="stat-value" id="best">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Длина</span>
+            <span class="stat-value" id="length">3</span>
+          </div>
+        </div>
+        <div class="stats is-hidden" aria-live="polite" id="statsVersus">
+          <div class="stat stat-p1">
+            <span class="stat-label">P1 · WASD</span>
+            <span class="stat-value" id="scoreP1">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Еда</span>
+            <span class="stat-value" id="foodLeft">—</span>
+          </div>
+          <div class="stat stat-p2">
+            <span class="stat-label">P2 · Стрелки</span>
+            <span class="stat-value" id="scoreP2">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage-wrap">
+        <div class="stage" id="stage">
+          <canvas id="game" width="600" height="600" aria-label="Игровое поле змейки"></canvas>
+
+          <div class="overlay is-visible" id="overlay">
+            <div class="overlay-card" id="overlayCard">
+              <p class="overlay-kicker" id="overlayKicker">современная классика</p>
+              <h2 id="overlayTitle">Slither</h2>
+              <p class="overlay-text" id="overlayText">
+                Соло или дуэль на одном экране. Собирай цитрус и не врезайся.
+              </p>
+
+              <div class="mode-switch" role="group" aria-label="Режим игры" id="modeSwitch">
+                <button type="button" class="chip is-active" data-players="1">Соло</button>
+                <button type="button" class="chip" data-players="2">Дуэль 1v1</button>
+              </div>
+
+              <div class="overlay-actions">
+                <button type="button" class="btn btn-primary" id="btnStart">Играть</button>
+                <button type="button" class="btn btn-ghost" id="btnMute" aria-pressed="false">Звук</button>
+              </div>
+              <div class="difficulty" role="group" aria-label="Сложность">
+                <button type="button" class="chip" data-speed="140">Спокойно</button>
+                <button type="button" class="chip is-active" data-speed="100">Норма</button>
+                <button type="button" class="chip" data-speed="70">Азарт</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="controls" id="controlsSolo" aria-label="Сенсорное управление">
+        <button type="button" class="pad" data-player="0" data-dir="up" aria-label="Вверх">↑</button>
+        <div class="pad-row">
+          <button type="button" class="pad" data-player="0" data-dir="left" aria-label="Влево">←</button>
+          <button type="button" class="pad" data-player="0" data-dir="down" aria-label="Вниз">↓</button>
+          <button type="button" class="pad" data-player="0" data-dir="right" aria-label="Вправо">→</button>
+        </div>
+      </aside>
+
+      <aside class="controls-duo is-hidden" id="controlsDuo" aria-label="Управление двумя игроками">
+        <div class="duo-pad duo-p1">
+          <span class="duo-label">P1</span>
+          <button type="button" class="pad" data-player="0" data-dir="up" aria-label="P1 вверх">↑</button>
+          <div class="pad-row">
+            <button type="button" class="pad" data-player="0" data-dir="left" aria-label="P1 влево">←</button>
+            <button type="button" class="pad" data-player="0" data-dir="down" aria-label="P1 вниз">↓</button>
+            <button type="button" class="pad" data-player="0" data-dir="right" aria-label="P1 вправо">→</button>
+          </div>
+        </div>
+        <div class="duo-pad duo-p2">
+          <span class="duo-label">P2</span>
+          <button type="button" class="pad" data-player="1" data-dir="up" aria-label="P2 вверх">↑</button>
+          <div class="pad-row">
+            <button type="button" class="pad" data-player="1" data-dir="left" aria-label="P2 влево">←</button>
+            <button type="button" class="pad" data-player="1" data-dir="down" aria-label="P2 вниз">↓</button>
+            <button type="button" class="pad" data-player="1" data-dir="right" aria-label="P2 вправо">→</button>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="hints" id="hints">
+        <span id="hintMove"><kbd>WASD</kbd> движение</span>
+        <span><kbd>Space</kbd> пауза</span>
+        <span><kbd>Enter</kbd> старт</span>
+      </footer>
+    </div>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
